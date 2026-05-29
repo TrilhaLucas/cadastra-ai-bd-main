@@ -1,0 +1,23 @@
+[2026-05-29 21:03:16] Dados recebidos: 
+[2026-05-29 21:03:23] Dados recebidos: {"nome":"joao","cpf":"05295035069","cargo":"Soldador","email":"jppsandri@gmail.com"}
+[2026-05-29 21:03:25] Dados recebidos: 
+[2026-05-29 21:08:11] Dados recebidos: 
+[2026-05-29 21:08:12] Dados recebidos: 
+[2026-05-29 21:08:13] Dados recebidos: 
+[2026-05-29 21:08:13] Dados recebidos: 
+[2026-05-29 21:08:18] Dados recebidos: {"nome":"joao","cpf":"05295035069","cargo":"Operador","email":"jppsandri@gmail.com"}
+[2026-05-29 21:08:20] Dados recebidos: 
+[2026-05-29 21:08:49] Dados recebidos: 
+[2026-05-29 21:08:49] Dados recebidos: 
+[2026-05-29 21:09:55] Dados recebidos: 
+[2026-05-29 21:12:52] Dados recebidos: 
+[2026-05-29 21:12:56] Dados recebidos: 
+[2026-05-29 21:12:56] Dados recebidos: 
+[2026-05-29 21:13:41] Dados recebidos: 
+[2026-05-29 21:13:58] Dados recebidos: {"nome":"joao","cpf":"05295035069","cargo":"Operador","email":"jppsandri@gmail.com"}
+[2026-05-29 21:13:59] Dados recebidos: 
+[2026-05-29 21:18:18] Dados recebidos: 
+[2026-05-29 21:18:26] Dados recebidos: {"nome":"joao","cpf":"05295035069","cargo":"Soldador","email":"jppsandri@gmail.com"}
+[2026-05-29 21:23:13] Dados recebidos: 
+[2026-05-29 21:23:18] Dados recebidos: {"nome":"joao","cpf":"05295035069","cargo":"Operador","email":"jppsandri@gmail.com"}
+[2026-05-29 21:23:19] Dados recebidos: 

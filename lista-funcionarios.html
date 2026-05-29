@@ -270,112 +270,79 @@
     </div>
 
     <script>
+// ELEMENTOS DA TELA
+const listaFuncionarios = document.getElementById("listaFuncionarios");
+const totalFuncionarios = document.getElementById("totalFuncionarios");
+const totalAlmocos = document.getElementById("totalAlmocos");
+const restantes = document.getElementById("restantes");
 
-        // FUNCIONÁRIOS CADASTRADOS
-        const funcionarios =
-            JSON.parse(localStorage.getItem("funcionarios")) || [];
+// CONTADORES
+let almocosConfirmados = 0;
+let quantidadeTotal = 0;
 
-        // ELEMENTOS
-        const listaFuncionarios =
-            document.getElementById("listaFuncionarios");
+// 1. BUSCAR DO POSTGRESQL (Substitui o localStorage)
+async function carregarFuncionarios() {
+    try {
+        const response = await fetch('api.php');
+        const funcionarios = await response.json();
 
-        const totalFuncionarios =
-            document.getElementById("totalFuncionarios");
+        // Atualiza as estatísticas iniciais
+        quantidadeTotal = funcionarios.length;
+        totalFuncionarios.innerHTML = quantidadeTotal;
+        restantes.innerHTML = quantidadeTotal;
 
-        const totalAlmocos =
-            document.getElementById("totalAlmocos");
+        // Limpa o grid antes de preencher
+        listaFuncionarios.innerHTML = "";
 
-        const restantes =
-            document.getElementById("restantes");
-
-        // CONTADOR
-        let almocosConfirmados = 0;
-
-        // ESTATÍSTICAS INICIAIS
-        totalFuncionarios.innerHTML = funcionarios.length;
-        restantes.innerHTML = funcionarios.length;
-
-        // CRIA OS CARDS
+        // 2. CRIA OS CARDS DINAMICAMENTE
         funcionarios.forEach((funcionario) => {
-
             const card = document.createElement("div");
-
             card.classList.add("action-card");
 
             card.innerHTML = `
-
                 <div>
-
                     <span class="icon">👤</span>
-
                     <h3>${funcionario.nome}</h3>
-
-                    <p>
-                        Cargo: ${funcionario.cargo}
-                    </p>
-
+                    <p>Cargo: ${funcionario.cargo}</p>
                 </div>
-
                 <button
                     class="btn-checkin btn-confirmar"
                     onclick="toggleAlmoco(this)">
-
                     Confirmar
-
                 </button>
-
             `;
-
             listaFuncionarios.appendChild(card);
-
         });
 
-        // ALTERA ENTRE CONFIRMAR E CANCELAR
-        function toggleAlmoco(btn) {
+    } catch (error) {
+        console.error("Erro ao buscar dados do PHP:", error);
+        listaFuncionarios.innerHTML = "<p>Erro ao conectar com o banco de dados.</p>";
+    }
+}
 
-            if (
-                btn.classList.contains("btn-confirmar")
-            ) {
+// 3. ALTERA ENTRE CONFIRMAR E CANCELAR ALMOÇO
+function toggleAlmoco(btn) {
+    if (btn.classList.contains("btn-confirmar")) {
+        // CONFIRMAR
+        btn.innerHTML = "Cancelar";
+        btn.classList.remove("btn-confirmar");
+        btn.classList.add("btn-cancelar");
+        almocosConfirmados++;
+    } else {
+        // CANCELAR
+        btn.innerHTML = "Confirmar";
+        btn.classList.remove("btn-cancelar");
+        btn.classList.add("btn-confirmar");
+        almocosConfirmados--;
+    }
 
-                // CONFIRMAR
-                btn.innerHTML = "Cancelar";
+    // ATUALIZA ESTATÍSTICAS NA TELA
+    totalAlmocos.innerHTML = almocosConfirmados;
+    restantes.innerHTML = quantidadeTotal - almocosConfirmados;
+}
 
-                btn.classList.remove(
-                    "btn-confirmar"
-                );
-
-                btn.classList.add(
-                    "btn-cancelar"
-                );
-
-                almocosConfirmados++;
-
-            } else {
-
-                // CANCELAR
-                btn.innerHTML = "Confirmar";
-
-                btn.classList.remove(
-                    "btn-cancelar"
-                );
-
-                btn.classList.add(
-                    "btn-confirmar"
-                );
-
-                almocosConfirmados--;
-
-            }
-
-            // ATUALIZA ESTATÍSTICAS
-            totalAlmocos.innerHTML =
-                almocosConfirmados;
-
-            restantes.innerHTML =
-                funcionarios.length - almocosConfirmados;
-
-        }
-
+// 4. INICIA A BUSCA ASSIM QUE A PÁGINA ABRE
+carregarFuncionarios();
     </script>
 
 </body>
