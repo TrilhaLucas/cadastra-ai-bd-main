@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Cadastra Aí</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)),
+                url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* LINHA VERMELHA SUPERIOR */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #ff2d2d;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 45px;
+            border-radius: 28px;
+            background: rgba(20, 20, 20, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #ff2d2d;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #ff2d2d;
+        }
+
+        .subtitle {
+            color: #bdbdbd;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #f1f1f1;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid #2d2d2d;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: #888;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff2d2d;
+            box-shadow: 0 0 15px rgba(255,45,45,0.25);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            background: #ff2d2d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #ff4d4d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,45,45,0.3);
+        }
+
+        #errorMessage {
+            background: rgba(255, 45, 45, 0.12);
+            color: #ff6b6b;
+            border: 1px solid rgba(255,45,45,0.3);
+            padding: 14px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            display: none;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .login-footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .login-footer a {
+            color: #ff2d2d;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-footer a:hover {
+            color: #ff5c5c;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                margin: 20px;
+                padding: 35px 25px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">
+            Cadastra <span>Aí</span>
+        </div>
+
+        <p class="subtitle">
+            Controle de almoço e gerenciamento de funcionários
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">E-mail de acesso</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="admin@empresa.com"
+                    required
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="••••••••"
+                    required
+                />
+            </div>
+
+            <button type="submit" class="btn-login">
+                Entrar no Painel
+            </button>
+
+            <div id="errorMessage">
+                ❌ E-mail ou senha incorretos!
+            </div>
+
+        </form>
+
+        <div class="login-footer">
+            <a href="#">Esqueceu sua senha?</a>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('loginForm')
+            .addEventListener('submit', function(event) {
+
+            event.preventDefault();
+
+            // Credenciais fictícias
+            const emailCorreto = "admin@empresa.com";
+            const senhaCorreta = "123456";
+
+            const emailDigitado =
+                document.getElementById('email').value;
+
+            const senhaDigitada =
+                document.getElementById('password').value;
+
+            const msgErro =
+                document.getElementById('errorMessage');
+
+            if (
+                emailDigitado === emailCorreto &&
+                senhaDigitada === senhaCorreta
+            ) {
+
+                window.location.href = "dashboard.html";
+
+            } else {
+
+                msgErro.style.display = "block";
+
+                document.getElementById('password').value = "";
+
+                setTimeout(() => {
+                    msgErro.style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+
+</body>
+</html>

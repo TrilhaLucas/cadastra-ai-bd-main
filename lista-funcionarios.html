@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Almoço - Cadastra Aí</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.95)),
+                url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1974&auto=format&fit=crop');
+
+            background-size: cover;
+            background-position: center;
+            padding: 30px 70px;
+        }
+
+        /* HEADER */
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border-top: 4px solid #ff2d2d;
+            padding-top: 20px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .dashboard-header h1 span {
+            color: #ff2d2d;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            background: #ff2d2d;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #ff4d4d;
+            transform: scale(1.05);
+        }
+
+        /* ESTATÍSTICAS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: 5px solid #ff2d2d;
+            border-radius: 25px;
+            padding: 25px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255,45,45,0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 38px;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* FUNCIONÁRIOS */
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 250px);
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .action-card {
+            width: 250px;
+            height: 280px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .action-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #ff2d2d;
+        }
+
+        .action-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff2d2d;
+            box-shadow: 0 10px 25px rgba(255,45,45,0.25);
+        }
+
+        .icon {
+            font-size: 50px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .action-card h3 {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        .action-card p {
+            color: #bbb;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* BOTÃO */
+
+        .btn-checkin {
+            width: 100%;
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-confirmar {
+            background: #10b981;
+        }
+
+        .btn-confirmar:hover {
+            background: #14d391;
+        }
+
+        .btn-cancelar {
+            background: #ff2d2d;
+        }
+
+        .btn-cancelar:hover {
+            background: #ff4d4d;
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 900px) {
+
+            .dashboard-container {
+                padding: 30px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .dashboard-header h1 {
+                font-size: 28px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <h1>
+                Controle de <span>Almoço</span>
+            </h1>
+
+            <div class="user-info">
+                <a href="dashboard.html" class="logout-btn">
+                    Voltar ao Painel
+                </a>
+            </div>
+
+        </header>
+
+        <!-- ESTATÍSTICAS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Funcionários</h3>
+                <p class="stat-number" id="totalFuncionarios">0</p>
+            </div>
+
+            <div class="stat-card" style="border-top-color: #10b981;">
+                <h3>Almoçaram Hoje</h3>
+                <p class="stat-number" id="totalAlmocos">0</p>
+            </div>
+
+            <div class="stat-card" style="border-top-color: #f59e0b;">
+                <h3>Restantes</h3>
+                <p class="stat-number" id="restantes">0</p>
+            </div>
+
+        </div>
+
+        <!-- FUNCIONÁRIOS -->
+        <div class="actions-grid" id="listaFuncionarios">
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // FUNCIONÁRIOS CADASTRADOS
+        const funcionarios =
+            JSON.parse(localStorage.getItem("funcionarios")) || [];
+
+        // ELEMENTOS
+        const listaFuncionarios =
+            document.getElementById("listaFuncionarios");
+
+        const totalFuncionarios =
+            document.getElementById("totalFuncionarios");
+
+        const totalAlmocos =
+            document.getElementById("totalAlmocos");
+
+        const restantes =
+            document.getElementById("restantes");
+
+        // CONTADOR
+        let almocosConfirmados = 0;
+
+        // ESTATÍSTICAS INICIAIS
+        totalFuncionarios.innerHTML = funcionarios.length;
+        restantes.innerHTML = funcionarios.length;
+
+        // CRIA OS CARDS
+        funcionarios.forEach((funcionario) => {
+
+            const card = document.createElement("div");
+
+            card.classList.add("action-card");
+
+            card.innerHTML = `
+
+                <div>
+
+                    <span class="icon">👤</span>
+
+                    <h3>${funcionario.nome}</h3>
+
+                    <p>
+                        Cargo: ${funcionario.cargo}
+                    </p>
+
+                </div>
+
+                <button
+                    class="btn-checkin btn-confirmar"
+                    onclick="toggleAlmoco(this)">
+
+                    Confirmar
+
+                </button>
+
+            `;
+
+            listaFuncionarios.appendChild(card);
+
+        });
+
+        // ALTERA ENTRE CONFIRMAR E CANCELAR
+        function toggleAlmoco(btn) {
+
+            if (
+                btn.classList.contains("btn-confirmar")
+            ) {
+
+                // CONFIRMAR
+                btn.innerHTML = "Cancelar";
+
+                btn.classList.remove(
+                    "btn-confirmar"
+                );
+
+                btn.classList.add(
+                    "btn-cancelar"
+                );
+
+                almocosConfirmados++;
+
+            } else {
+
+                // CANCELAR
+                btn.innerHTML = "Confirmar";
+
+                btn.classList.remove(
+                    "btn-cancelar"
+                );
+
+                btn.classList.add(
+                    "btn-confirmar"
+                );
+
+                almocosConfirmados--;
+
+            }
+
+            // ATUALIZA ESTATÍSTICAS
+            totalAlmocos.innerHTML =
+                almocosConfirmados;
+
+            restantes.innerHTML =
+                funcionarios.length - almocosConfirmados;
+
+        }
+
+    </script>
+
+</body>
+</html>

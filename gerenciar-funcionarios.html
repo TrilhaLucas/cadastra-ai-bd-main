@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciar Funcionários - Cadastra Aí</title>
+    <style>
+        /* Mantendo o seu padrão visual */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            color: white; padding: 40px 20px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        /* Estilo do Formulário */
+        .card {
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 25px;
+            padding: 30px; margin-bottom: 30px; border-top: 5px solid #ff2d2d;
+        }
+
+        h2 { margin-bottom: 20px; font-size: 24px; }
+        h2 span { color: #ff2d2d; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group.full { grid-column: span 2; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; color: #ddd; }
+        
+        input, select {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2); color: white; transition: 0.3s;
+        }
+        input:focus { outline: none; border-color: #ff2d2d; }
+
+        .btn-container { display: flex; gap: 10px; margin-top: 10px; }
+        button {
+            padding: 12px 20px; border: none; border-radius: 10px; font-weight: bold;
+            cursor: pointer; transition: 0.3s;
+        }
+        #btnSalvar { background: #ff2d2d; color: white; flex: 2; }
+        #btnCancelar { background: #444; color: white; flex: 1; display: none; }
+        button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        /* Estilo da Tabela (Consulta) */
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; padding: 15px; border-bottom: 2px solid #ff2d2d; color: #ff2d2d; }
+        td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+        
+        .actions { display: flex; gap: 8px; }
+        .btn-edit { background: #2d89ff; color: white; padding: 5px 10px; font-size: 12px; }
+        .btn-delete { background: #ff2d2d; color: white; padding: 5px 10px; font-size: 12px; }
+
+        .empty-msg { text-align: center; padding: 20px; color: #888; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="dashboard.html" style="color: #ff2d2d; text-decoration: none; margin-bottom: 20px; display: inline-block;">← Voltar ao Painel</a>
+
+    <div class="card">
+        <h2 id="formTitle">Novo <span>Funcionário</span></h2>
+        <form id="employeeForm">
+            <input type="hidden" id="editIndex" value="-1">
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>Nome Completo</label>
+                    <input type="text" id="fullName" required placeholder="Ex: João da Silva">
+                </div>
+                <div class="form-group">
+                    <label>CPF</label>
+                    <input type="text" id="cpf" required placeholder="000.000.000-00">
+                </div>
+                <div class="form-group">
+                    <label>Cargo</label>
+                    <select id="role" required>
+                        <option value="">Selecione...</option>
+                        <option value="Operador">Operador</option>
+                        <option value="Soldador">Soldador</option>
+                        <option value="Administrativo">Administrativo</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>E-mail</label>
+                    <input type="email" id="email" required placeholder="email@empresa.com">
+                </div>
+            </div>
+            <div class="btn-container">
+                <button type="submit" id="btnSalvar">Finalizar Cadastro</button>
+                <button type="button" id="btnCancelar" onclick="resetForm()">Cancelar Edição</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Lista de <span>Funcionários</span></h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Cargo</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                    </tbody>
+            </table>
+            <div id="emptyMessage" class="empty-msg">Nenhum funcionário cadastrado.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('employeeForm');
+    const tableBody = document.getElementById('employeeTableBody');
+    const emptyMessage = document.getElementById('emptyMessage');
+    const btnSalvar = document.getElementById('btnSalvar');
+    const btnCancelar = document.getElementById('btnCancelar');
+    const formTitle = document.getElementById('formTitle');
+    const editIndexField = document.getElementById('editIndex');
+
+    // Carregar dados iniciais
+    let funcionarios = JSON.parse(localStorage.getItem("funcionarios")) || [];
+
+    // --- FUNÇÃO: CONSULTAR ---
+    function renderTable() {
+        tableBody.innerHTML = "";
+        
+        if (funcionarios.length === 0) {
+            emptyMessage.style.display = "block";
+        } else {
+            emptyMessage.style.display = "none";
+            funcionarios.forEach((func, index) => {
+                const row = `
+                    <tr>
+                        <td>${func.nome}</td>
+                        <td>${func.cpf}</td>
+                        <td>${func.cargo}</td>
+                        <td class="actions">
+                            <button class="btn-edit" onclick="prepareEdit(${index})">Editar</button>
+                            <button class="btn-delete" onclick="deleteEmployee(${index})">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+    }
+
+    // --- FUNÇÃO: INSERIR / ALTERAR ---
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const index = parseInt(editIndexField.value);
+        const novoFunc = {
+            nome: document.getElementById('fullName').value,
+            cpf: document.getElementById('cpf').value,
+            cargo: document.getElementById('role').value,
+            email: document.getElementById('email').value
+        };
+
+        if (index === -1) {
+            // Inserir
+            funcionarios.push(novoFunc);
+            alert("✅ Funcionário cadastrado!");
+        } else {
+            // Alterar
+            funcionarios[index] = novoFunc;
+            alert("✅ Dados atualizados!");
+        }
+
+        localStorage.setItem("funcionarios", JSON.stringify(funcionarios));
+        resetForm();
+        renderTable();
+    });
+
+    // --- FUNÇÃO: PREPARAR EDIÇÃO ---
+    window.prepareEdit = function(index) {
+        const f = funcionarios[index];
+        document.getElementById('fullName').value = f.nome;
+        document.getElementById('cpf').value = f.cpf;
+        document.getElementById('role').value = f.cargo;
+        document.getElementById('email').value = f.email;
+        
+        editIndexField.value = index;
+        formTitle.innerHTML = "Alterar <span>Funcionário</span>";
+        btnSalvar.textContent = "Salvar Alterações";
+        btnCancelar.style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- FUNÇÃO: EXCLUIR ---
+    window.deleteEmployee = function(index) {
+        if (confirm(`Deseja realmente excluir ${funcionarios[index].nome}?`)) {
+            funcionarios.splice(index, 1);
+            localStorage.setItem("funcionarios", JSON.stringify(funcionarios));
+            renderTable();
+            if (editIndexField.value == index) resetForm();
+        }
+    }
+
+    function resetForm() {
+        form.reset();
+        editIndexField.value = "-1";
+        formTitle.innerHTML = "Novo <span>Funcionário</span>";
+        btnSalvar.textContent = "Finalizar Cadastro";
+        btnCancelar.style.display = "none";
+    }
+
+    // Inicialização
+    renderTable();
+</script>
+
+</body>
+</html>

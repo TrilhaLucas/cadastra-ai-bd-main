@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contratos - Cadastra Aí</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #0d0d0d;
+        color: white;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .dashboard-container {
+        width: 100%;
+        min-height: 100vh;
+        background:
+          linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.95)),
+          url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1974&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        padding: 30px 70px;
+      }
+
+      /* HEADER */
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 50px;
+        border-top: 4px solid #ff2d2d;
+        padding-top: 20px;
+      }
+
+      .dashboard-header h1 {
+        font-size: 34px;
+        font-weight: bold;
+      }
+
+      .dashboard-header h1 span {
+        color: #ff2d2d;
+      }
+
+      .logout-btn {
+        text-decoration: none;
+        background: #ff2d2d;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 30px;
+        transition: 0.3s;
+        font-weight: bold;
+      }
+
+      .logout-btn:hover {
+        background: #ff4d4d;
+        transform: scale(1.05);
+      }
+
+      /* GRID */
+
+      .contracts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+
+      /* CARD */
+
+      .contract-card {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 30px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+
+      .contract-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: #ff2d2d;
+      }
+
+      .contract-card:hover {
+        transform: translateY(-8px);
+        border-color: #ff2d2d;
+        box-shadow: 0 10px 25px rgba(255,45,45,0.2);
+      }
+
+      .card-title {
+        font-size: 24px;
+        margin-bottom: 25px;
+        color: white;
+      }
+
+      .card-title span {
+        color: #ff2d2d;
+      }
+
+      /* FORM */
+
+      .form-group {
+        margin-bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .form-group label {
+        font-size: 14px;
+        font-weight: bold;
+        color: #f1f1f1;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 15px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.05);
+        color: white;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #ff2d2d;
+        box-shadow: 0 0 15px rgba(255,45,45,0.2);
+      }
+
+      .form-group select option {
+        background: #1a1a1a;
+        color: white;
+      }
+
+      /* BOTÕES */
+
+      .btn-save {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 14px;
+        background: #ff2d2d;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-save:hover {
+        background: #ff4d4d;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255,45,45,0.3);
+      }
+
+      /* RESPONSIVO */
+
+      @media (max-width: 900px) {
+
+        .dashboard-container {
+          padding: 30px;
+        }
+
+        .dashboard-header {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="dashboard-container">
+
+      <!-- HEADER -->
+      <header class="dashboard-header">
+
+        <h1>
+          Configuração de <span>Contrato</span>
+        </h1>
+
+        <div class="user-info">
+          <a href="dashboard.html" class="logout-btn">
+            Voltar ao Painel
+          </a>
+        </div>
+
+      </header>
+
+      <!-- GRID -->
+      <div class="contracts-grid">
+
+        <!-- CARD 1 -->
+        <div class="contract-card">
+
+          <h2 class="card-title">
+            📅 Vigência e <span>Regras</span>
+          </h2>
+
+          <div class="form-group">
+
+            <label>
+              Data de Início
+            </label>
+
+            <input
+              type="date"
+              value="2026-01-01"
+            />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>
+              Renovação Automática
+            </label>
+
+            <select>
+
+              <option value="sim">
+                Ativada (Anual)
+              </option>
+
+              <option value="nao">
+                Desativada
+              </option>
+
+            </select>
+
+          </div>
+
+          <button class="btn-save">
+            Atualizar Termos
+          </button>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="contract-card">
+
+          <h2 class="card-title">
+            💰 Valores e <span>Limites</span>
+          </h2>
+
+          <div class="form-group">
+
+            <label>
+              Valor por Almoço Pactuado (R$)
+            </label>
+
+            <input
+              type="number"
+              value="22.50"
+              step="0.01"
+            />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>
+              Cota Máxima Mensal (Refeições)
+            </label>
+
+            <input
+              type="number"
+              value="500"
+            />
+
+          </div>
+
+          <button class="btn-save">
+            Salvar Parâmetros
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </body>
+</html>
